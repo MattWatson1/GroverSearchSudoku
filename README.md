@@ -1,13 +1,31 @@
 # Grover's Search for Sudoku Solutions
 
-# WORK IN PROGRESS 
-I still plan to provide more comments for my code in GroverSudokuFinal.ipynb and I still need to give a list of all functions and classes.
-
 ## Project Overview
 
 For any given $4 \times 4$ Sudoku puzzle, we will construct a quantum circuit for a Grover's search oracle. We then use this to construct a quantum circuit for executing Grover's search to find a solution to the given puzzle. When memory requirements are not an issue, we can simulate this quantum algorithm in order to find a solution to the given puzzle. 
 
 As a constraint, we are limiting ourselves to only using arbitrary 1-qubit gates, CX, and Toffoli, and some limited use of multi-control Z.
+
+## Inputs and Outputs
+
+For full solution using classical pre and post processing:
+
+Input: dictionary {(row, col) : entry} : the given entries of the Sudoku grid encoded by row and column indexed from 0 to 3.
+
+Output: \[\[row_entries\]\] : A multiarray encoding the entries of each row in the proposed solution
+
+
+For the quantum Grover circuit:
+
+Input: \[row_code_lengths\] : A list of qubits required to encode the permutation codes for each row
+       \[\[missing_in_row\]\]: A multiarray giving missing entries in a given row 
+       \[\[missing_in_col\]\]: A multiarray giving missing entries in a given column 
+       \[\[missing_in_cell\]\]: A multiarray giving missing entries in a given cell
+
+Output: rowcodes : a bitstring encoding the permutation type of the solution for each row
+
+
+Design Note: The preprocessing before the quantum Grover circuit is constructed is done whenever a Sudoku object is initialized. For postprocessing, the row codes are decoded and filled in with the necessary missing entries (see step 1 below for details).
 
 ## Included Files
 
@@ -153,9 +171,6 @@ The example given in GroverSudokuFinal.ipynb is
 4 3 1 2
 
 Our solution requires $3 + 3 + 0 + 0 + 2*6 = 18$ qubits to solve the puzzle. 
-
-
-## Functions and Classes
 
 
 
